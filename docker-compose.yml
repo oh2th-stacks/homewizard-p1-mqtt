@@ -1,0 +1,14 @@
+services:
+  homewizard-p1-mqtt:
+    build: .
+    image: ghcr.io/oh2th/homewizard-p1-mqtt
+    container_name: homewizard-p1-mqtt
+    restart: unless-stopped
+    # Host path /docker/homewizard-p1-mqtt/ is mounted as /config/ inside the
+    # container. Change the host path to match your environment if needed.
+    # A sample config file is copied there automatically on first start
+    # if it does not already exist. Edit it on the host and restart the container.
+    volumes:
+      - /docker/homewizard-p1-mqtt:/config
+    # Optional: uncomment to override config path or add future flags
+    # command: ["-config=/config/config.txt"]
