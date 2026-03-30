@@ -1,6 +1,7 @@
 prefix = /usr/local
 systemctldir = /etc/systemd/system/
 progname = homewizard-p1-mqtt
+image = ghcr.io/oh2th/$(progname)
 
 install: $(prefix)/bin/$(progname).pl $(prefix)/etc/$(progname).conf $(systemctldir)/$(progname).service
 
@@ -28,4 +29,10 @@ restart:
 
 stop:
 	systemctl stop $(progname).service
+
+docker-build:
+	docker build -t $(image) .
+
+docker-push:
+	docker push $(image)
 

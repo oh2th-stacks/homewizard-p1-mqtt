@@ -95,6 +95,41 @@ Content depends on the energy meter and what it makes available.
 }
 ```
 
+# Running with Docker
+
+A pre-built Docker image is available from the GitHub Container Registry:
+
+```sh
+docker pull ghcr.io/oh2th/homewizard-p1-mqtt
+```
+
+## Quick start with docker-compose
+
+The repository includes a `docker-compose.yml` suitable for use with Portainer or plain `docker compose`.
+
+1. Create the config directory and start the container once to generate a sample config:
+
+   ```sh
+   mkdir -p /docker/homewizard-p1-mqtt
+   docker compose up
+   ```
+
+   On the first start, a sample `config.txt` is copied to `/docker/homewizard-p1-mqtt/`.
+
+2. Edit `/docker/homewizard-p1-mqtt/config.txt` to match your environment (HomeWizard IP, MQTT broker, credentials, topic, and poll interval).
+
+3. Restart the container:
+
+   ```sh
+   docker compose restart
+   ```
+
+## Building the image locally
+
+```sh
+make docker-build
+```
+
 # Disclaimer
 
 This script is based on my personal needs and has only been tested based on that.
