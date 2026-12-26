@@ -1,7 +1,7 @@
 services:
   homewizard-p1-mqtt:
     build: .
-    image: ghcr.io/oh2th/homewizard-p1-mqtt
+    image: ghcr.io/oh2th-stacks/homewizard-p1-mqtt
     container_name: homewizard-p1-mqtt
     restart: unless-stopped
     # Host path /docker/homewizard-p1-mqtt/ is mounted as /config/ inside the

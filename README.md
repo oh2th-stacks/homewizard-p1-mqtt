@@ -100,7 +100,7 @@ Content depends on the energy meter and what it makes available.
 A pre-built Docker image is available from the GitHub Container Registry:
 
 ```sh
-docker pull ghcr.io/oh2th/homewizard-p1-mqtt
+docker pull ghcr.io/oh2th-stacks/homewizard-p1-mqtt
 ```
 
 ## Quick start with docker-compose
